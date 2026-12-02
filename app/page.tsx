@@ -6,6 +6,7 @@ import Faq from "@/components/faq";
 import Gallery from "@/components/gallery";
 import HowItWorks from "@/components/how-it-works";
 import Masters from "@/components/masters";
+import Quiz from "@/components/quiz";
 import Reviews from "@/components/reviews";
 import Services from "@/components/services";
 import Signature from "@/components/signature";
@@ -37,6 +38,7 @@ export default function Home() {
       <Marquee />
       <Stats />
       <About />
+      <Quiz />
       <Services />
       <Signature />
       <Masters />

@@ -28,7 +28,7 @@ export const hero = {
   titleLines: [{ text: "Краса, що" }, { text: "дихає", accent: true }, { text: "спокоєм" }],
   text: "Простір для догляду за нігтями, волоссям, бровами та віями. Без поспіху, з увагою до кожної деталі.",
   primary: { label: "Записатися онлайн", href: bookingHref },
-  secondary: { label: "Переглянути послуги", href: "#services" },
+  secondary: { label: "Підібрати образ за 30 секунд", href: "#quiz" },
 } as const;
 
 export const stats = [
