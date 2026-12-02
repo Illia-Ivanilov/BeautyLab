@@ -1,6 +1,6 @@
 # BeatyLab
 
-{{ONE_LINE_DESCRIPTION}}. What to build is in `docs/PLAN.md` – read it before starting a feature.
+Ukrainian-language landing page for the fictional "Beauty Lab" salon (Kharkiv), a portfolio piece with a working booking form. What to build is in `docs/PLAN.md` – read it before starting a feature.
 
 ## Hard constraints
 
@@ -11,10 +11,13 @@
 
 ## Stack and layout
 
-{{STACK}}
+Next.js (App Router) + TypeScript + Tailwind CSS, Framer Motion, Lenis, next/font, next/image. pnpm. Deploy on Vercel. Site copy is Ukrainian; docs and code are English.
 
 ```
-{{DIRECTORY_LAYOUT}}
+app/            pages, layout, api/booking route handler
+components/     hand-written UI components
+data/           typed data (services, masters, faq, reviews)
+public/images/  self-hosted photos (credits in CREDITS.md)
 docs/           PLAN.md, decisions.md, guidelines/
 ```
 
@@ -23,9 +26,12 @@ docs/           PLAN.md, decisions.md, guidelines/
 ```
 pnpm install
 pnpm dev
+pnpm build
+pnpm lint
+pnpm typecheck
 ```
 
-**Check command** (run before every commit; the only place to change it): `pnpm lint && pnpm typecheck && pnpm test` (whatever scripts exist)
+**Check command** (run before every commit; the only place to change it): `pnpm lint && pnpm typecheck` (no `test` script yet; add it with the first logic to test, item 5)
 
 (Update this section as the scripts are actually created. The Stop hook runs the `typecheck` and `test:fast`/`test` scripts from package.json when they exist, with the package manager of the lockfile.)
 
