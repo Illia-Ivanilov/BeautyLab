@@ -10,7 +10,9 @@ import Reviews from "@/components/reviews";
 import Services from "@/components/services";
 import Signature from "@/components/signature";
 import Stats from "@/components/stats";
-import { salon, seo, siteUrl } from "@/data/site";
+import { BookingProvider } from "@/components/booking-context";
+import { settings as salon } from "@/data/salon";
+import { seo, siteUrl } from "@/data/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -30,6 +32,7 @@ export default function Home() {
     <main id="main" tabIndex={-1} className="outline-none">
       {/* Escaping "<" keeps the JSON from ever closing the script tag. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <BookingProvider>
       <Hero />
       <Marquee />
       <Stats />
@@ -42,6 +45,7 @@ export default function Home() {
       <Reviews />
       <Faq />
       <Booking />
+      </BookingProvider>
     </main>
   );
 }

@@ -13,8 +13,6 @@ export const bookingHref = "#booking";
 export const telegramBotUrl = process.env.NEXT_PUBLIC_TELEGRAM_BOT_URL || "#";
 
 export const footer = {
-  address: "м. Харків, вул. Сумська, 25",
-  hours: "Пн–Сб 10:00–20:00, Нд 11:00–18:00",
   socials: [
     { label: "Instagram", href: "https://instagram.com" },
     { label: "Telegram-бот", href: telegramBotUrl },
@@ -91,11 +89,6 @@ export const bookingSection = {
   label: "Запис",
   title: "Запишіться на зручний час",
   text: "Залишіть заявку, і адміністратор зв'яжеться з вами, щоб підтвердити день і годину. Це безкоштовно і ні до чого не зобов'язує.",
-  phone: { label: "+380 57 123 45 67", href: "tel:+380571234567" },
-  hoursRows: [
-    { days: "Пн–Сб", time: "10:00–20:00" },
-    { days: "Нд", time: "11:00–18:00" },
-  ],
   mapLabel: "Сумська, 25",
   anyMaster: "Будь-який",
   timeWindows: [
@@ -120,18 +113,4 @@ export const seo = {
   title: "Beauty Lab – салон краси в Харкові",
   description: "Beauty Lab у Харкові: манікюр, педикюр, стрижки, фарбування, брови та вії. Спокійна атмосфера, уважні майстри, онлайн-запис.",
   tagline: "Салон краси · Харків",
-} as const;
-
-// Fictional business data for JSON-LD.
-export const salon = {
-  name: "Beauty Lab",
-  street: "вул. Сумська, 25",
-  city: "Харків",
-  country: "UA",
-  telephone: "+380571234567",
-  priceRange: "₴₴",
-  hours: [
-    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "20:00" },
-    { days: ["Sunday"], opens: "11:00", closes: "18:00" },
-  ],
 } as const;

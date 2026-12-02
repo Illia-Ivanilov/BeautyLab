@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { categories, featuredIds, formatPrice, serviceBookingHref, services } from "@/data/services";
+import BookButton from "@/components/book-button";
+import { categories, featuredIds, formatPrice, services } from "@/data/salon";
 import { signature } from "@/data/site";
 
 const featured = featuredIds.map((id) => services.find((s) => s.id === id)!);
@@ -32,14 +32,14 @@ export default function Signature() {
                 <h3 className="mt-6 font-serif text-3xl">{s.name}</h3>
                 <p className="mt-2 text-sm text-ivory/70">{s.benefit}</p>
                 <div className="mt-auto flex items-center justify-between gap-4 pt-6">
-                  <span className="font-serif text-2xl">{formatPrice(s.price)}</span>
-                  <Link
-                    href={serviceBookingHref(s.id)}
+                  <span className="font-serif text-2xl">{formatPrice(s.priceFrom)}</span>
+                  <BookButton
+                    fill={{ services: [s.id] }}
                     aria-label={`Записатися: ${s.name}`}
                     className="inline-flex min-h-11 items-center justify-center border border-ivory/60 px-5 text-sm"
                   >
                     Записатися
-                  </Link>
+                  </BookButton>
                 </div>
               </article>
             </li>

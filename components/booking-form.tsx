@@ -1,19 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { masters } from "@/data/masters";
-import { services } from "@/data/services";
+import { useBooking, type BookingFillKey } from "@/components/booking-context";
+import { categories, masters, services } from "@/data/salon";
 import { bookingSection as t, telegramBotUrl } from "@/data/site";
 import { formatPhone, validateBooking, type BookingField } from "@/lib/booking";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type Errors = Partial<Record<BookingField, string>>;
 
-const serviceIds = services.map((s) => s.id);
-const masterIds = masters.map((m) => m.id);
-const fieldOrder: BookingField[] = ["name", "phone", "service", "master", "date", "timeWindow", "comment", "consent"];
+const fieldOrder: BookingField[] = ["name", "phone", "services", "master", "date", "timeWindow", "comment", "consent"];
 
 const field = "mt-2 block min-h-12 w-full border border-espresso/30 bg-ivory px-4 text-base aria-[invalid=true]:border-red-800";
 const labelCls = "block text-sm";
@@ -25,27 +22,42 @@ const today = () => {
 };
 
 export default function BookingForm() {
-  const params = useSearchParams();
   const reduce = useReducedMotion();
-  const fromQuery = (key: string, ids: string[]) => {
-    const v = params.get(key);
-    return v && ids.includes(v) ? v : "";
-  };
-  const query = params.toString();
+  const booking = useBooking();
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const [service, setService] = useState(fromQuery("service", serviceIds));
-  const [master, setMaster] = useState(fromQuery("master", masterIds));
-  // Clicking a "Записатися" link while on the page changes the params: re-sync during render (no effect needed).
-  const [seenQuery, setSeenQuery] = useState(query);
-  if (seenQuery !== query) {
-    setSeenQuery(query);
-    setService(fromQuery("service", serviceIds) || service);
-    setMaster(fromQuery("master", masterIds) || master);
-  }
-
+  const [selected, setSelected] = useState<string[]>([]);
+  const [master, setMaster] = useState("");
+  const [date, setDate] = useState("");
+  const [timeWindow, setTimeWindow] = useState("");
+  const [comment, setComment] = useState("");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [flash, setFlash] = useState<BookingFillKey[]>([]);
+
+  // Another section called `fill`: copy the values in during render (no effect needed), then scroll and highlight below.
+  const [seenVersion, setSeenVersion] = useState(booking.version);
+  if (seenVersion !== booking.version) {
+    setSeenVersion(booking.version);
+    if (booking.filled.includes("services")) setSelected(booking.services);
+    if (booking.filled.includes("master")) setMaster(booking.master ?? "");
+    if (booking.filled.includes("date")) setDate(booking.date ?? "");
+    if (booking.filled.includes("timeWindow")) setTimeWindow(booking.timeWindow ?? "");
+    if (booking.filled.includes("comment")) setComment(booking.comment ?? "");
+    setFlash(booking.filled);
+    setErrors({});
+    if (status === "success") setStatus("idle");
+  }
+
+  useEffect(() => {
+    if (!booking.version) return;
+    formRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    const timer = setTimeout(() => setFlash([]), 1600);
+    return () => clearTimeout(timer);
+  }, [booking.version, reduce]);
+
+  const flashClass = (k: BookingFillKey) => (flash.includes(k) ? " fill-flash" : "");
 
   const errorKeys = fieldOrder.filter((k) => errors[k]);
 
@@ -55,15 +67,15 @@ export default function BookingForm() {
     const body = {
       name: form.get("name"),
       phone,
-      service,
+      services: selected,
       master,
-      date: form.get("date"),
-      timeWindow: form.get("timeWindow"),
-      comment: form.get("comment"),
+      date,
+      timeWindow,
+      comment,
       consent: form.get("consent") === "on",
       website: form.get("website"),
     };
-    const result = validateBooking(body, { serviceIds, masterIds, now: new Date() });
+    const result = validateBooking(body);
     if (!result.ok) {
       setErrors(result.errors);
       const first = fieldOrder.find((k) => result.errors[k]);
@@ -106,7 +118,7 @@ export default function BookingForm() {
   const invalid = (k: BookingField) => ({ id: `bk-${k}`, "aria-invalid": !!errors[k], "aria-describedby": describe(k) });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 border border-espresso/20 bg-ivory p-6 md:p-10">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex scroll-mt-24 flex-col gap-5 border border-espresso/20 bg-ivory p-6 md:p-10">
       {errorKeys.length > 0 && (
         <p role="alert" className="text-sm text-red-800">
           {t.summary}
@@ -135,22 +147,42 @@ export default function BookingForm() {
         {err("phone")}
       </div>
 
-      <div>
-        <label htmlFor="bk-service" className={labelCls}>Послуга *</label>
-        <select {...invalid("service")} name="service" value={service} onChange={(e) => setService(e.target.value)} className={field}>
-          <option value="">Оберіть послугу</option>
-          {services.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-            </option>
-          ))}
-        </select>
-        {err("service")}
-      </div>
+      <fieldset
+        id="bk-services"
+        tabIndex={-1}
+        aria-describedby={describe("services")}
+        className={`outline-none${flashClass("services")}`}
+      >
+        <legend className={labelCls}>Послуга *</legend>
+        {categories.map((c) => (
+          <div key={c.id} className="mt-3">
+            <p className="text-xs tracking-[0.2em] text-muted uppercase">{c.label}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {services
+                .filter((s) => s.category === c.id)
+                .map((s) => (
+                  <label key={s.id} className="relative">
+                    <input
+                      type="checkbox"
+                      value={s.id}
+                      checked={selected.includes(s.id)}
+                      onChange={(e) => setSelected((cur) => (e.target.checked ? [...cur, s.id] : cur.filter((id) => id !== s.id)))}
+                      className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+                    />
+                    <span className="inline-flex min-h-11 items-center border border-espresso/30 px-4 text-sm peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso">
+                      {s.name}
+                    </span>
+                  </label>
+                ))}
+            </div>
+          </div>
+        ))}
+        {err("services")}
+      </fieldset>
 
       <div>
         <label htmlFor="bk-master" className={labelCls}>Майстер</label>
-        <select {...invalid("master")} name="master" value={master} onChange={(e) => setMaster(e.target.value)} className={field}>
+        <select {...invalid("master")} name="master" value={master} onChange={(e) => setMaster(e.target.value)} className={field + flashClass("master")}>
           <option value="">{t.anyMaster}</option>
           {masters.map((m) => (
             <option key={m.id} value={m.id}>
@@ -164,12 +196,12 @@ export default function BookingForm() {
       <div className="grid gap-5 sm:max-md:grid-cols-2 lg:grid-cols-2">
         <div>
           <label htmlFor="bk-date" className={labelCls}>Бажана дата</label>
-          <input {...invalid("date")} name="date" type="date" min={today()} className={field} />
+          <input {...invalid("date")} name="date" type="date" min={today()} value={date} onChange={(e) => setDate(e.target.value)} className={field + flashClass("date")} />
           {err("date")}
         </div>
         <div>
           <label htmlFor="bk-timeWindow" className={labelCls}>Бажаний час</label>
-          <select {...invalid("timeWindow")} name="timeWindow" defaultValue="" className={field}>
+          <select {...invalid("timeWindow")} name="timeWindow" value={timeWindow} onChange={(e) => setTimeWindow(e.target.value)} className={field + flashClass("timeWindow")}>
             <option value="">Будь-який</option>
             {t.timeWindows.map((w) => (
               <option key={w.value} value={w.value}>
@@ -183,7 +215,7 @@ export default function BookingForm() {
 
       <div>
         <label htmlFor="bk-comment" className={labelCls}>Коментар</label>
-        <textarea {...invalid("comment")} name="comment" rows={3} maxLength={500} className={`${field} py-3`} />
+        <textarea {...invalid("comment")} name="comment" rows={3} maxLength={500} value={comment} onChange={(e) => setComment(e.target.value)} className={`${field} py-3${flashClass("comment")}`} />
         {err("comment")}
       </div>
 

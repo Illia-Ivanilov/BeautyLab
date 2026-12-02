@@ -36,3 +36,24 @@ body {
 .photo-grade {
   filter: saturate(0.78) sepia(0.15) hue-rotate(6deg) brightness(1.02);
 }
+
+/* Brief gold outline on booking fields that were just prefilled (see components/booking-form.tsx). */
+@keyframes fill-flash {
+  0%,
+  65% {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  100% {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+}
+.fill-flash {
+  animation: fill-flash 1.5s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill-flash {
+    animation: none;
+  }
+}

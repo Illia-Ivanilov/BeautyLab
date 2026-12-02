@@ -11,7 +11,7 @@ Ukrainian-language landing page for the fictional "Beauty Lab" salon (Kharkiv), 
 
 ## Stack and layout
 
-Next.js (App Router) + TypeScript + Tailwind CSS, Framer Motion, Lenis, next/font, next/image. pnpm. Deploy on Vercel. Site copy is Ukrainian; docs and code are English.
+Next.js (App Router) + TypeScript + Tailwind CSS, Framer Motion, Lenis, zod, next/font, next/image; Gemini via plain `fetch` from a route handler. Full spec in `docs/SPEC.md`. pnpm. Deploy on Vercel. Site copy is Ukrainian; docs and code are English.
 
 ```
 app/            pages, layout, api/booking route handler

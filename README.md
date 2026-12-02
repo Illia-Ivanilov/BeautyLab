@@ -24,9 +24,9 @@ Copy `.env.example` to `.env.local`. Never commit real values.
 
 ## Changing content
 
-- Texts, nav, stats, hours, address, SEO and JSON-LD data: `data/site.ts`. Services and prices: `data/services.ts`. FAQ: `data/faq.ts`. Reviews: `data/reviews.ts`.
+- Salon data lives in one file, `data/salon.ts`: `services` (name, category, description, `duration` in minutes, `priceFrom`, quiz `tags`: areas, styles, occasions, priority), `masters` (set `image`, for example `/images/master-olena.jpg`, to replace the monogram placeholder; use identical 3:4 crops), `faq` and `settings` (address, phone, opening hours, JSON-LD data). The booking form and `/api/booking` accept only service and master ids from this file, so add a service there and it appears in the price list and the form.
+- Texts, nav, stats, SEO copy and section headings: `data/site.ts`. Reviews: `data/reviews.ts`.
 - Photos live in `public/images`. Replace a file under the same name, or add one and point to it from the data file. Gallery items and the before/after pair: `data/gallery.ts`. Record every photo in `CREDITS.md`.
-- Master portraits: set `image` (for example `/images/master-olena.jpg`) in `data/masters.ts`. Without it a monogram placeholder is shown. Use identical 3:4 crops.
 
 ## Booking webhook payload
 
@@ -36,7 +36,7 @@ Copy `.env.example` to `.env.local`. Never commit real values.
 {
   "name": "string",
   "phone": "+380XXXXXXXXX",
-  "service": "service id",
+  "services": ["service id", "..."],
   "master": "master id or empty",
   "date": "YYYY-MM-DD or empty",
   "timeWindow": "morning | day | evening | empty",

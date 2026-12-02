@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
-import { masterBookingHref, masters, yearsLabel, type Master } from "@/data/masters";
+import BookButton from "@/components/book-button";
+import { masters, yearsLabel, type Master } from "@/data/salon";
 import { mastersSection } from "@/data/site";
 
-// The only place that knows about portraits: set `image` in data/masters.ts (e.g. "/images/master-olena.jpg") to replace the placeholder.
+// The only place that knows about portraits: set `image` in data/salon.ts (e.g. "/images/master-olena.jpg") to replace the placeholder.
 function Portrait({ master }: { master: Master }) {
   if (master.image) {
     return (
@@ -47,12 +47,12 @@ export default function Masters() {
             </p>
             <blockquote className="mt-3 text-sm italic">«{m.quote}»</blockquote>
             {/* Always visible on touch; slides in on hover or keyboard focus where hover exists. */}
-            <Link
-              href={masterBookingHref(m.id)}
+            <BookButton
+              fill={{ master: m.id }}
               className="mt-4 inline-flex min-h-11 items-center justify-center border border-espresso px-5 text-sm transition duration-300 motion-reduce:transition-none [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
             >
               Записатися до майстра
-            </Link>
+            </BookButton>
           </li>
         ))}
       </ul>

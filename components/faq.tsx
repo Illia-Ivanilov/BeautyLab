@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { faq } from "@/data/faq";
+import { faq } from "@/data/salon";
 import { faqSection } from "@/data/site";
 
 export default function Faq() {

@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import BookButton from "@/components/book-button";
 import { useId, useState } from "react";
 import { motion, useMotionValue, useReducedMotion } from "framer-motion";
-import { categories, formatPrice, serviceBookingHref, services, type CategoryId } from "@/data/services";
+import { categories, formatDuration, formatPrice, services, type CategoryId } from "@/data/salon";
 import { servicesSection } from "@/data/site";
 
 export default function Services() {
@@ -97,15 +97,15 @@ export default function Services() {
                   </button>
                 </h3>
                 <p className="hidden text-sm text-muted md:block">{s.description}</p>
-                <span className="col-start-1 row-start-2 text-sm text-muted md:col-auto md:row-auto">{s.duration}</span>
-                <span className="col-start-2 row-start-1 text-right font-serif text-xl whitespace-nowrap md:col-auto md:row-auto md:text-2xl">{formatPrice(s.price)}</span>
-                <Link
-                  href={serviceBookingHref(s.id)}
+                <span className="col-start-1 row-start-2 text-sm text-muted md:col-auto md:row-auto">{formatDuration(s.duration)}</span>
+                <span className="col-start-2 row-start-1 text-right font-serif text-xl whitespace-nowrap md:col-auto md:row-auto md:text-2xl">{formatPrice(s.priceFrom)}</span>
+                <BookButton
+                  fill={{ services: [s.id] }}
                   aria-label={`Записатися: ${s.name}`}
                   className="col-span-2 mt-3 inline-flex min-h-11 items-center justify-center border border-espresso px-5 text-sm md:col-span-1 md:mt-0"
                 >
                   Записатися
-                </Link>
+                </BookButton>
               </div>
               <div id={`${uid}-${s.id}`} className={`mt-3 gap-4 md:hidden ${open ? "grid grid-cols-[1fr_6rem]" : "hidden"}`}>
                 <p className="text-sm text-muted">{s.description}</p>

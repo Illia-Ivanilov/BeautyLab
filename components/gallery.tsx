@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import GalleryPhoto from "@/components/gallery-photo";
 import { beforeAfter, galleryItems } from "@/data/gallery";
-import { categories, type CategoryId } from "@/data/services";
+import { categories, type CategoryId } from "@/data/salon";
 import { gallerySection } from "@/data/site";
 
 // Both load on demand: the slider as the section mounts, the lightbox on first open.

@@ -1,5 +1,3 @@
-import { masters } from "@/data/masters";
-import { services } from "@/data/services";
 import { validateBooking } from "@/lib/booking";
 
 const WINDOW_MS = 10 * 60 * 1000;
@@ -33,11 +31,7 @@ export async function POST(request: Request) {
   // Bots fill the hidden field; pretend it worked and drop the request.
   if (typeof body === "object" && body !== null && (body as Record<string, unknown>).website) return ok();
 
-  const result = validateBooking(body, {
-    serviceIds: services.map((s) => s.id),
-    masterIds: masters.map((m) => m.id),
-    now: new Date(),
-  });
+  const result = validateBooking(body);
   if (!result.ok) return Response.json({ ok: false, errors: result.errors }, { status: 400 });
 
   const payload = { ...result.data, source: "website", createdAt: new Date().toISOString() };

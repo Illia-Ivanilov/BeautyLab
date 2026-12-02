@@ -1,6 +1,6 @@
-import { Suspense } from "react";
 import BookingForm from "@/components/booking-form";
-import { bookingSection as t, footer } from "@/data/site";
+import { settings } from "@/data/salon";
+import { bookingSection as t } from "@/data/site";
 
 export default function Booking() {
   return (
@@ -13,23 +13,25 @@ export default function Booking() {
           </h2>
           <p className="mt-6 max-w-md text-muted">{t.text}</p>
           <address className="mt-8 flex flex-col gap-4 not-italic">
-            <span>{footer.address}</span>
+            <span>{settings.address}</span>
             <ul>
-              {t.hoursRows.map((r) => (
-                <li key={r.days} className="flex max-w-xs justify-between border-b border-espresso/15 py-2 text-sm">
-                  <span>{r.days}</span>
-                  <span>{r.time}</span>
+              {settings.hours.map((h) => (
+                <li key={h.label} className="flex max-w-xs justify-between border-b border-espresso/15 py-2 text-sm">
+                  <span>{h.label}</span>
+                  <span>
+                    {h.opens}–{h.closes}
+                  </span>
                 </li>
               ))}
             </ul>
-            <a href={t.phone.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-              {t.phone.label}
+            <a href={`tel:${settings.telephone}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+              {settings.phone}
             </a>
           </address>
           {/* Styled placeholder, no map provider or API key. */}
           <div
             role="img"
-            aria-label={`Карта: ${footer.address}`}
+            aria-label={`Карта: ${settings.address}`}
             className="relative mt-8 hidden aspect-[16/9] max-w-md overflow-hidden border border-espresso/20 bg-blush/50 md:block"
           >
             <div
@@ -42,10 +44,7 @@ export default function Booking() {
             </div>
           </div>
         </div>
-        {/* useSearchParams needs a Suspense boundary so the page can stay static. */}
-        <Suspense>
-          <BookingForm />
-        </Suspense>
+        <BookingForm />
       </div>
     </section>
   );
