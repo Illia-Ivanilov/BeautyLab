@@ -1,89 +1,53 @@
 ---
 name: spec
-description: Interviews the user about the project and writes docs/SPEC.md (requirements with IDs, acceptance criteria, stages) plus fills the CLAUDE.md placeholders. Asks follow-up rounds until the spec is enough to start development. Use when the user says "/spec", "write the spec", "let's define the project".
+description: Interviews the user about the project and writes docs/PLAN.md (pages/features with "done when") plus fills the CLAUDE.md placeholders. Asks follow-up rounds until the plan is enough to start building. Use when the user says "/spec", "write the plan", "let's define the project".
 argument-hint: "[short project idea]"
 disable-model-invocation: true
 ---
 
 # spec
 
-Turn the user's idea into `docs/SPEC.md` that planner, coder, qa and reviewer can work from. You interview, analyze, and write; you do not write code.
+Turn the user's idea into `docs/PLAN.md` that the coder can build from. You interview, analyze, and write; you do not write code. Keep it light: this is a small project.
 
-Talk to the user in their language. Write `docs/` and `CLAUDE.md` in English (project rule), quoting user-facing texts in the UI language.
+Talk to the user in their language. Write `docs/` and `CLAUDE.md` in English, quoting site texts in the site's language.
 
 ## 0. Start
 
-- If `docs/SPEC.md` already has real content (not the template stub), read it and `CLAUDE.md`, and go to step 2 to fill the gaps instead of starting over.
-- Read `.claude/template.json`. If `profile` is `generic`, fill the `{{…}}` commands in `CLAUDE.md` for the chosen stack and tell the user which language-server plugin fits it. If the idea is a website or web app, tell the user to switch with `node init.mjs --into <this repo> --profile=web` from the template clone.
-- If `profile` is `rust`, the commands, the Rust LSP plugin and the toolchain files are already set: still fill `{{STACK}}`, the layout and the layering rules, and ask whether a Windows-only build is intended. A website or web app still means the `web` profile.
-- Otherwise ask one open question (skip it if `$ARGUMENTS` already describes the project): what the project is, who it is for, what problem it solves, and anything already decided (stack, deadline, examples they like). Let them answer freely.
+- If `docs/PLAN.md` already has real items (not `{{…}}` placeholders), read it and `CLAUDE.md` and go to step 2 to fill the gaps.
+- Otherwise ask one open question (skip it if `$ARGUMENTS` already covers it): what the project is, who it is for, what it should achieve, and anything already decided (stack, hosting, deadline, sites they like).
 
 ## 1. Analyze
 
-After each answer, update a coverage checklist (keep it to yourself, show it on request). Mark each item **known**, **assumed** (you proposed a default) or **open**:
+After each answer, update a checklist (keep it to yourself) with each item **known**, **assumed** or **open**:
 
-1. Goal and success: why it exists, what "done" looks like, deadline.
-2. Users and roles: who uses it, what each role can do.
-3. Core features: the user flows, each concrete enough to write acceptance criteria.
-4. Scope: MVP vs "after MVP", explicit out of scope.
-5. Data: main entities, ownership, what is stored, privacy.
-6. Integrations: external APIs, payments, auth providers, email, files.
-7. Non-functional: UI language(s), devices, accessibility, performance, security, expected load.
-8. Stack, hosting and constraints: language/framework, database, budget (paid services allowed?), where it runs.
-9. Content and design: who provides texts/images, references, branding.
-10. Testing and quality expectations: which flows must have E2E tests.
-
-Also note contradictions, risky or vague wording ("fast", "simple", "like X"), and features that imply hidden work (auth, payments, admin, notifications).
+1. Goal and audience: who visits (recruiters, clients…), what they should do (contact, download CV…).
+2. Pages/sections and what each shows.
+3. Content: texts, projects list, photos, CV – who provides them, what is missing.
+4. Look and feel: references, colors, dark mode, animations, branding.
+5. Languages of the site.
+6. Interactive parts: contact form (where do messages go?), filters, blog, CMS.
+7. Stack and hosting: framework or plain HTML, free hosting (GitHub Pages, Vercel, Netlify…), domain.
+8. Must-haves: SEO, analytics, accessibility, performance, mobile.
+9. Deadline and out of scope.
 
 ## 2. Ask in rounds
 
-- One round = at most 5 questions, the most blocking first. Group related ones.
-- Every question comes with your recommended answer or 2–4 options, so the user can reply "ok" or pick a number. Use the AskUserQuestion tool when the options are clear-cut; plain text for open questions.
-- Do not ask what you can decide yourself with a sensible default: propose it as an assumption instead ("I'll assume X unless you say otherwise").
-- Skip items that do not apply (no data → no data questions).
-- After each round: a 2–3 line summary of what you learned, then the next round.
-- After 4 rounds, if items are still open, offer to proceed with your assumptions marked as such.
+- One round = at most 5 questions, most blocking first.
+- Every question comes with your recommended answer or 2–4 options, so the user can reply "ok" or pick one. Use the AskUserQuestion tool when options are clear-cut.
+- Decide small things yourself and state them as assumptions instead of asking.
+- After each round: a 2–3 line summary, then the next round. After 3 rounds, offer to proceed with your assumptions.
 
 ## 3. Readiness check
 
-Stop asking when all hold:
-
-- Every checklist item is known, assumed (and the user saw the assumption), or not applicable.
-- Every MVP feature has testable acceptance criteria (input → expected result).
-- Stage 0 (setup) and stage 1 are defined well enough that the planner could split them into tasks without asking the user anything.
-
-Then show a short outline (features with IDs, stages, key assumptions) and ask the user to confirm or correct it before writing.
+Stop when every checklist item is known, assumed (the user saw it) or not applicable, and every plan item has a clear "Done when". Show the outline and ask the user to confirm or correct it.
 
 ## 4. Write
 
-`docs/SPEC.md`, replacing the stub:
-
-```
-# <Project> – Specification (v1.0, <date>)
-## 1. Goal and success criteria
-## 2. Users and roles
-## 3. Scope (MVP / after MVP / out of scope)
-## 4. Functional requirements
-### FR-1 <Area>
-#### FR-1.1 <Feature>
-Description. Acceptance criteria:
-- AC1: given … when … then …
-## 5. Data model (entities, fields, ownership)
-## 6. Integrations
-## 7. Non-functional requirements (NFR-n)
-## 8. Testing levels (unit / integration / E2E – what goes where)
-## 9. Stages
-| Stage | Requirements | Transition criterion |
-## 10. Assumptions and open questions
-```
-
-Use other ID prefixes (DATA-n, NFR-n, …) where they help; mark later items "after MVP". Keep it as short as the project allows.
-
-Also:
-- Fill the `{{…}}` placeholders in `CLAUDE.md` (description, UI language, stack, directory layout, layering rules) and add project-specific hard constraints.
-- Assumptions the user accepted → `docs/decisions.md` (date – decision – reason). Questions still open → `docs/questions.md` with the template from `CLAUDE.md`.
+- `docs/PLAN.md`: goal and audience (2–3 lines), stack and hosting, pages/features as `- [ ]` items each with "Done when: …", content checklist (what the user still has to provide), out of scope.
+- Fill the `{{…}}` placeholders in `CLAUDE.md` (description, stack, directory layout).
+- Accepted assumptions → `docs/decisions.md` (date – decision – reason).
 - Do not commit; tell the user which files changed.
 
 ## 5. Next step
 
-Tell the user: review `docs/SPEC.md`, then commit it and run `/run-stage 0`.
+Tell the user: review `docs/PLAN.md`, commit it, then ask Claude to build the first item (or "use the coder agent for item 1").

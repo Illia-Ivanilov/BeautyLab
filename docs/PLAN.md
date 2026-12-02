@@ -1,4 +1,4 @@
-# {{PROJECT_NAME}} – Plan
+# BeatyLab – Plan
 
 Short list of what to build. One line per item, tick when done. Add "Done when:" for anything non-obvious.
 

@@ -1,2 +1,0 @@
-# `rustfmt <file>` (the format hook) ignores Cargo.toml and defaults to edition 2015, so set it here.
-edition = "2024"
