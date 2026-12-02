@@ -27,3 +27,8 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* One shared grade for every photo; tweak here. Tames the burgundy in hero-1 towards the warm palette. */
+.photo-grade {
+  filter: saturate(0.78) sepia(0.15) hue-rotate(6deg) brightness(1.02);
+}

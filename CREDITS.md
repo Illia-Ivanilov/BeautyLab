@@ -1,8 +1,12 @@
 # Credits
 
-Photos are free stock images (Unsplash / Pexels), self-hosted in `public/images`.
+Photos are self-hosted in `public/images`. Photographer and source are still to be filled in.
 
 | File | Photographer | Source URL | Licence |
 | ---- | ------------ | ---------- | ------- |
-
-No photos added yet: the hero currently uses neutral placeholder blocks (item 2).
+| hero-1.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
+| hero-2.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
+| hero-3.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
+| about.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
+| brows-lashes.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
+| spare.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |

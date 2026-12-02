@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
@@ -11,11 +12,11 @@ import {
 } from "framer-motion";
 import { hero } from "@/data/site";
 
-// Placeholder blocks until stock photos are added (see CREDITS.md). Arch = rounded top.
+// Arch = rounded top. Photos are credited in CREDITS.md.
 const arches = [
-  { className: "left-0 top-[10%] w-[60%] aspect-[3/4]", tone: "bg-sand", shift: 40, delay: 0.5, label: "Основне фото" },
-  { className: "right-0 top-0 w-[34%] aspect-[3/4]", tone: "bg-blush", shift: -40, delay: 0.65, label: "Друге фото" },
-  { className: "right-[4%] bottom-0 w-[36%] aspect-[3/4]", tone: "bg-sand", shift: 24, delay: 0.8, label: "Третє фото" },
+  { className: "left-0 top-[10%] w-[60%] aspect-[3/4]", src: "/images/hero-1.jpg", alt: "Світлий інтер'єр салону з арками, мармуровою стійкою та рожевими кріслами", sizes: "(min-width: 1024px) 340px, 240px", preload: true, shift: 40, delay: 0.5 },
+  { className: "right-0 top-0 w-[34%] aspect-[3/4]", src: "/images/hero-2.jpg", alt: "Рука з мигдалеподібним манікюром у ніжно-рожевих і шоколадних тонах", sizes: "(min-width: 1024px) 200px, 140px", preload: false, shift: -40, delay: 0.65 },
+  { className: "right-[4%] bottom-0 w-[36%] aspect-[3/4]", src: "/images/hero-3.jpg", alt: "Довге хвильясте волосся медового відтінку, вигляд ззаду", sizes: "(min-width: 1024px) 210px, 150px", preload: false, shift: 24, delay: 0.8 },
 ];
 
 function Arch({
@@ -32,13 +33,20 @@ function Arch({
   return (
     <motion.div className={`absolute ${a.className}`} style={{ y }}>
       <motion.div
-        role="img"
-        aria-label={a.label}
         initial={reduce ? false : { opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: a.delay, ease: [0.22, 1, 0.36, 1] }}
-        className={`size-full rounded-t-full ${a.tone}`}
-      />
+        className="relative size-full overflow-hidden rounded-t-full bg-sand"
+      >
+        <Image
+          src={a.src}
+          alt={a.alt}
+          fill
+          sizes={a.sizes}
+          preload={a.preload}
+          className="photo-grade object-cover"
+        />
+      </motion.div>
     </motion.div>
   );
 }
@@ -121,7 +129,7 @@ export default function Hero() {
       </div>
       <div className="relative mx-auto aspect-[5/6] w-full max-w-md lg:max-w-none">
         {arches.map((a) => (
-          <Arch key={a.label} a={a} progress={scrollYProgress} reduce={reduce} />
+          <Arch key={a.src} a={a} progress={scrollYProgress} reduce={reduce} />
         ))}
       </div>
     </section>
