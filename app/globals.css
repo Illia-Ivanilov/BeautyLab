@@ -17,9 +17,13 @@ body {
   font-family: var(--font-sans);
 }
 
+/* `.on-dark` marks espresso backgrounds, where the espresso ring would vanish. */
 :focus-visible {
   outline: 2px solid var(--color-espresso);
   outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-ivory);
 }
 
 @keyframes marquee {

@@ -14,9 +14,9 @@ import { hero } from "@/data/site";
 
 // Arch = rounded top. Photos are credited in CREDITS.md.
 const arches = [
-  { className: "left-0 top-[10%] w-[60%] aspect-[3/4]", src: "/images/hero-1.jpg", alt: "Світлий інтер'єр салону з арками, мармуровою стійкою та рожевими кріслами", sizes: "(min-width: 1024px) 340px, 240px", preload: true, shift: 40, delay: 0.5 },
-  { className: "right-0 top-0 w-[34%] aspect-[3/4]", src: "/images/hero-2.jpg", alt: "Рука з мигдалеподібним манікюром у ніжно-рожевих і шоколадних тонах", sizes: "(min-width: 1024px) 200px, 140px", preload: false, shift: -40, delay: 0.65 },
-  { className: "right-[4%] bottom-0 w-[36%] aspect-[3/4]", src: "/images/hero-3.jpg", alt: "Довге хвильясте волосся медового відтінку, вигляд ззаду", sizes: "(min-width: 1024px) 210px, 150px", preload: false, shift: 24, delay: 0.8 },
+  { className: "left-0 top-[10%] w-[60%] aspect-[3/4]", src: "/images/hero-1.jpg", alt: "Світлий інтер'єр салону з арками, мармуровою стійкою та рожевими кріслами", sizes: "(min-width: 1024px) 340px, 270px", preload: true, shift: 40, delay: 0.5 },
+  { className: "right-0 top-0 w-[34%] aspect-[3/4]", src: "/images/hero-2.jpg", alt: "Рука з мигдалеподібним манікюром у ніжно-рожевих і шоколадних тонах", sizes: "(min-width: 1024px) 200px, 155px", preload: false, shift: -40, delay: 0.65 },
+  { className: "right-[4%] bottom-0 w-[36%] aspect-[3/4]", src: "/images/hero-3.jpg", alt: "Довге хвильясте волосся медового відтінку, вигляд ззаду", sizes: "(min-width: 1024px) 210px, 165px", preload: false, shift: 24, delay: 0.8 },
 ];
 
 function Arch({

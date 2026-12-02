@@ -112,3 +112,26 @@ export const bookingSection = {
 } as const;
 
 export const mobileBar = { book: "Записатися", telegram: "Написати в Telegram" } as const;
+
+// Falls back to localhost; set NEXT_PUBLIC_SITE_URL to the deployed origin (no trailing slash).
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+
+export const seo = {
+  title: "Beauty Lab – салон краси в Харкові",
+  description: "Beauty Lab у Харкові: манікюр, педикюр, стрижки, фарбування, брови та вії. Спокійна атмосфера, уважні майстри, онлайн-запис.",
+  tagline: "Салон краси · Харків",
+} as const;
+
+// Fictional business data for JSON-LD.
+export const salon = {
+  name: "Beauty Lab",
+  street: "вул. Сумська, 25",
+  city: "Харків",
+  country: "UA",
+  telephone: "+380571234567",
+  priceRange: "₴₴",
+  hours: [
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "20:00" },
+    { days: ["Sunday"], opens: "11:00", closes: "18:00" },
+  ],
+} as const;

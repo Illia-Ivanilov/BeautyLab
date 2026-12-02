@@ -161,7 +161,7 @@ export default function BookingForm() {
         {err("master")}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:max-md:grid-cols-2 lg:grid-cols-2">
         <div>
           <label htmlFor="bk-date" className={labelCls}>Бажана дата</label>
           <input {...invalid("date")} name="date" type="date" min={today()} className={field} />

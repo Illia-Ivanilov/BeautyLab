@@ -7,7 +7,7 @@ const featured = featuredIds.map((id) => services.find((s) => s.id === id)!);
 
 export default function Signature() {
   return (
-    <section aria-labelledby="signature-title" className="bg-espresso py-16 text-ivory md:py-24">
+    <section aria-labelledby="signature-title" className="on-dark bg-espresso py-16 text-ivory md:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <p className="text-xs tracking-[0.2em] text-ivory/60 uppercase">— {signature.label}</p>
         <h2 id="signature-title" className="mt-6 font-serif text-4xl leading-[1.05] md:text-5xl">

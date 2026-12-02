@@ -81,12 +81,14 @@ export default function Services() {
             <li key={s.id} className="border-b border-espresso/15 py-4 md:py-5">
               <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 md:grid-cols-[1.2fr_2fr_auto_auto_auto] md:gap-x-8">
                 <h3 className="font-serif text-2xl md:text-3xl">
+                  {/* The expander only exists on mobile; on desktop the description is always visible. */}
+                  <span className="hidden md:inline">{s.name}</span>
                   <button
                     type="button"
                     aria-expanded={open}
                     aria-controls={`${uid}-${s.id}`}
                     onClick={() => setOpenId(open ? null : s.id)}
-                    className="flex min-h-11 w-full items-center gap-3 text-left"
+                    className="flex min-h-11 w-full items-center gap-3 text-left md:hidden"
                   >
                     {s.name}
                     <span aria-hidden className={`text-lg text-muted md:hidden ${open ? "rotate-45" : ""}`}>

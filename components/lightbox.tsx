@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { useLenis } from "lenis/react";
 import GalleryPhoto from "@/components/gallery-photo";
 import type { GalleryItem } from "@/data/gallery";
+import { freezeScroll } from "@/lib/lenis";
 
 type Props = { items: GalleryItem[]; index: number; onIndex: (i: number) => void; onClose: () => void };
 
@@ -12,7 +12,6 @@ const btn = "flex size-11 items-center justify-center border border-ivory/50 tex
 
 export default function Lightbox({ items, index, onIndex, onClose }: Props) {
   const reduce = useReducedMotion();
-  const lenis = useLenis();
   const ref = useRef<HTMLDivElement>(null);
   const item = items[index];
   const go = (step: number) => onIndex((index + step + items.length) % items.length);
@@ -25,13 +24,13 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
   }, []);
 
   useEffect(() => {
-    lenis?.stop();
+    freezeScroll(true);
     document.body.style.overflow = "hidden";
     return () => {
-      lenis?.start();
+      freezeScroll(false);
       document.body.style.overflow = "";
     };
-  }, [lenis]);
+  }, []);
 
   const onKeyDown = (ev: React.KeyboardEvent) => {
     if (ev.key === "Escape") onClose();
@@ -65,7 +64,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
       initial={{ opacity: reduce ? 1 : 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduce ? 0 : 0.25 }}
-      className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-espresso/95 p-4"
+      className="on-dark fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-espresso/95 p-4"
     >
       <button type="button" onClick={onClose} aria-label="Закрити" className={`${btn} absolute top-4 right-4`}>
         ✕
