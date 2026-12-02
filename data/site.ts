@@ -5,6 +5,7 @@ export const nav = [
   { label: "Галерея", href: "#works" },
   { label: "Відгуки", href: "#reviews" },
   { label: "FAQ", href: "#faq" },
+  { label: "Спитати адміністратора", href: "#ask" },
   { label: "Контакти", href: "#booking" },
 ] as const;
 
@@ -104,7 +105,34 @@ export const bookingSection = {
   summary: "Перевірте, будь ласка, поля, позначені нижче",
 } as const;
 
-export const mobileBar = { book: "Записатися", telegram: "Написати в Telegram" } as const;
+export const mobileBar = { book: "Записатися", ask: "Спитати адміністратора" } as const;
+
+export const askSection = {
+  label: "Асистент",
+  title: "Спитайте адміністратора",
+  text: "Ціни, майстри, години роботи: відповімо одразу, а запис підтвердить адміністратор.",
+  note: "Відповідає ШІ-асистент Beauty Lab. Не вводьте особисті дані в чат, для запису скористайтеся формою.",
+} as const;
+
+export const chat = {
+  header: "Адміністратор Beauty Lab · ШІ",
+  welcome: "Доброго дня. Допоможу з цінами, майстрами та часом роботи. Оберіть питання нижче або напишіть своє.",
+  chips: [
+    { id: "prices", label: "Скільки коштує манікюр?" },
+    { id: "brows", label: "Хто робить брови?" },
+    { id: "address", label: "Де ви знаходитесь?" },
+    { id: "quiz", label: "Підібрати образ" },
+    { id: "book", label: "Хочу записатися" },
+  ],
+  inputLabel: "Ваше запитання",
+  placeholder: "Напишіть запитання",
+  send: "Надіслати",
+  typing: "Адміністратор друкує",
+  fillForm: "Заповнити заявку",
+  telegram: "Написати в Telegram",
+  error: "Зараз не вдається відповісти. Кнопки вище працюють, а ще можна залишити заявку у формі або написати адміністратору в Telegram.",
+  rateLimited: "Повідомлень сьогодні було багато, тож я трохи перепочину. Кнопки вище працюють, а ще можна залишити заявку у формі або написати адміністратору в Telegram.",
+} as const;
 
 // Falls back to localhost; set NEXT_PUBLIC_SITE_URL to the deployed origin (no trailing slash).
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");

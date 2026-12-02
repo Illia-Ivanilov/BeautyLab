@@ -43,7 +43,7 @@ export default function Header() {
         <a href="#" className="inline-flex min-h-11 items-center font-serif text-2xl">
           Beauty Lab
         </a>
-        <nav aria-label="Основна навігація" className="hidden items-center gap-5 text-sm lg:flex lg:gap-8">
+        <nav aria-label="Основна навігація" className="hidden items-center gap-5 text-sm xl:flex xl:gap-8">
           {nav.map((l) => (
             <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center hover:text-muted">
               {l.label}
@@ -55,7 +55,7 @@ export default function Header() {
         </nav>
         <button
           type="button"
-          className="-mr-3 flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className="-mr-3 flex size-11 flex-col items-center justify-center gap-1.5 xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Закрити меню" : "Відкрити меню"}
@@ -73,7 +73,7 @@ export default function Header() {
         <nav
           id="mobile-menu"
           aria-label="Мобільна навігація"
-          className="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col gap-5 overflow-y-auto overscroll-contain md:top-20 md:h-[calc(100dvh-5rem)] lg:hidden bg-ivory px-5 pt-10 pb-10"
+          className="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col gap-5 overflow-y-auto overscroll-contain md:top-20 md:h-[calc(100dvh-5rem)] xl:hidden bg-ivory px-5 pt-10 pb-10"
         >
           {[...nav, { label: "Записатися", href: bookingHref }].map((l) => (
             <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="font-serif text-4xl sm:text-5xl">

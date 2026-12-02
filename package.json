@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "chat:test": "node scripts/chat-eval.mjs"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

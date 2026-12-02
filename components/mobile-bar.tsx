@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { bookingHref, mobileBar, telegramBotUrl } from "@/data/site";
+import { bookingHref, mobileBar } from "@/data/site";
 
 // Under the header's full-screen menu (z-50), so it is covered while the menu is open.
 // Slides away while the booking section is on screen, where it would only duplicate the form.
@@ -25,12 +25,12 @@ export default function MobileBar() {
         {mobileBar.book}
       </a>
       <a
-        href={telegramBotUrl}
-        aria-label={mobileBar.telegram}
+        href="#ask"
+        aria-label={mobileBar.ask}
         className="inline-flex size-12 shrink-0 items-center justify-center border border-espresso"
       >
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden>
-          <path d="M21 4 3 11l6 2 2 6 3-4 4 3 3-14ZM9 13l8-6" />
+          <path d="M4 5h16v11H10l-5 4v-4H4V5Z" />
         </svg>
       </a>
     </div>
