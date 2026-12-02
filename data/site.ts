@@ -2,7 +2,9 @@ export const nav = [
   { label: "Про нас", href: "#about" },
   { label: "Послуги", href: "#services" },
   { label: "Майстри", href: "#masters" },
-  { label: "Галерея", href: "#gallery" },
+  { label: "Галерея", href: "#works" },
+  { label: "Відгуки", href: "#reviews" },
+  { label: "FAQ", href: "#faq" },
   { label: "Контакти", href: "#booking" },
 ] as const;
 
@@ -67,3 +69,20 @@ export const servicesSection = { label: "Послуги", title: "Послуги
 export const signature = { label: "Авторські процедури", title: "Те, за чим повертаються" } as const;
 
 export const mastersSection = { label: "Майстри", title: "Ваші майстри" } as const;
+
+export const gallerySection = { label: "Роботи", title: "Наші роботи", all: "Усі" } as const;
+
+export const howSection = {
+  label: "Як це працює",
+  title: "Від заявки до візиту",
+  steps: [
+    { n: "1", title: "Залишаєте заявку", text: "Оберіть послугу та зручний час у формі, це займе хвилину." },
+    { n: "2", title: "Адміністратор підтверджує час", text: "Ми зателефонуємо або напишемо, щоб узгодити деталі." },
+    { n: "3", title: "Приходите і відпочиваєте", text: "Решту беремо на себе: кава, спокій і уважний майстер." },
+  ],
+  telegramNote: "Або напишіть адміністратору в Telegram",
+} as const;
+
+export const reviewsSection = { label: "Відгуки", title: "Що кажуть гості" } as const;
+
+export const faqSection = { label: "Питання", title: "Поширені запитання" } as const;

@@ -23,7 +23,7 @@ export default function Signature() {
                 <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-sand/10">
                   <Image
                     src={s.featuredImage ?? category.image}
-                    alt={s.featuredImage ? "" : category.imageAlt}
+                    alt={s.featuredImage ? (s.featuredImageAlt ?? "") : category.imageAlt}
                     fill
                     sizes="(min-width: 1024px) 380px, 78vw"
                     className="photo-grade object-cover"

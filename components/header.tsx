@@ -42,7 +42,7 @@ export default function Header() {
         <a href="#" className="font-serif text-2xl">
           Beauty Lab
         </a>
-        <nav aria-label="Основна навігація" className="hidden items-center gap-8 text-sm md:flex">
+        <nav aria-label="Основна навігація" className="hidden items-center gap-5 text-sm md:flex lg:gap-8">
           {nav.map((l) => (
             <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center hover:text-muted">
               {l.label}

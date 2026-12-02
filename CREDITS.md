@@ -10,3 +10,4 @@ Photos are self-hosted in `public/images`. Photographer and source are still to 
 | about.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
 | brows-lashes.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
 | spare.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |
+| hair.jpg | TODO (user to provide) | TODO (user to provide) | TODO (user to provide) |

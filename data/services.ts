@@ -12,6 +12,7 @@ export type Service = {
   benefit?: string;
   /** Overrides the category photo in the signature section. */
   featuredImage?: string;
+  featuredImageAlt?: string;
 };
 
 export const categories: { id: CategoryId; label: string; image: string; imageAlt: string }[] = [
@@ -51,7 +52,8 @@ export const services: Service[] = [
     duration: "1 год 30 хв",
     price: 1500,
     benefit: "Повільний догляд, після якого волосся стає м'яким і слухняним.",
-    featuredImage: "/images/spare.jpg",
+    featuredImage: "/images/hair.jpg",
+    featuredImageAlt: "Довге хвильясте темне волосся з теплими карамельними пасмами, вигляд ззаду",
   },
   { id: "evening-styling", category: "hair", name: "Вечірня укладка", description: "Укладка для події: локони, хвилі або зібране волосся.", duration: "1 год", price: 800 },
   { id: "brow-correction", category: "brows-lashes", name: "Корекція брів", description: "Підбір форми та акуратна корекція з фарбуванням за потреби.", duration: "40 хв", price: 450 },

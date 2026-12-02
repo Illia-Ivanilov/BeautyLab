@@ -31,7 +31,7 @@ Hosting: Vercel free tier, source on GitHub. Everything free (fonts, images, too
 - [x] **3. Services, signature section, masters (+ About).**
   Done when: About has arch photo, philosophy paragraph and three principles (01–03); Services has tabs (Нігті / Волосся / Брови та вії) with rows (name, description, duration, "від X грн") from typed `data/services.ts`, desktop hover shows a cursor-following image preview, mobile tap-to-expand, each row's "Записатися" preselects the service in the form; dark espresso section with 3 featured treatments; 4 master cards (arch photo, specialisation, years, quote, hover zoom 1.04, "Записатися до майстра" preselects the master). Data matches spec section 7.
 
-- [ ] **4. Gallery, before/after, how it works, reviews, FAQ.**
+- [x] **4. Gallery, before/after, how it works, reviews, FAQ.**
   Done when: masonry of 9–12 photos with category filter; lightbox with Esc/arrows and ARIA; draggable before/after slider that works with touch; 3 numbered steps with connecting line plus "Або напишіть адміністратору в Telegram" button using `NEXT_PUBLIC_TELEGRAM_BOT_URL`; 5–6 fictional reviews, swipeable on mobile; FAQ accordion with 7 questions, one open at a time, smooth height animation, ARIA; lightbox, slider and Lenis are lazy-loaded.
 
 - [ ] **5. Booking form, route handler, demo mode, mobile bar.**
