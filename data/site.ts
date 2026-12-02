@@ -14,7 +14,7 @@ export const telegramBotUrl = process.env.NEXT_PUBLIC_TELEGRAM_BOT_URL || "#";
 
 export const footer = {
   address: "м. Харків, вул. Сумська, 25",
-  hours: "Щодня, 10:00–20:00",
+  hours: "Пн–Сб 10:00–20:00, Нд 11:00–18:00",
   socials: [
     { label: "Instagram", href: "https://instagram.com" },
     { label: "Telegram-бот", href: telegramBotUrl },
@@ -86,3 +86,29 @@ export const howSection = {
 export const reviewsSection = { label: "Відгуки", title: "Що кажуть гості" } as const;
 
 export const faqSection = { label: "Питання", title: "Поширені запитання" } as const;
+
+export const bookingSection = {
+  label: "Запис",
+  title: "Запишіться на зручний час",
+  text: "Залишіть заявку, і адміністратор зв'яжеться з вами, щоб підтвердити день і годину. Це безкоштовно і ні до чого не зобов'язує.",
+  phone: { label: "+380 57 123 45 67", href: "tel:+380571234567" },
+  hoursRows: [
+    { days: "Пн–Сб", time: "10:00–20:00" },
+    { days: "Нд", time: "11:00–18:00" },
+  ],
+  mapLabel: "Сумська, 25",
+  anyMaster: "Будь-який",
+  timeWindows: [
+    { value: "morning", label: "Ранок" },
+    { value: "day", label: "День" },
+    { value: "evening", label: "Вечір" },
+  ],
+  consent: "Погоджуюсь на обробку даних",
+  submit: "Надіслати заявку",
+  success: "Дякуємо! Адміністратор зв'яжеться з вами найближчим часом",
+  error: "Не вдалося надіслати заявку. Спробуйте ще раз або напишіть адміністратору в Telegram.",
+  errorLink: "Написати в Telegram",
+  summary: "Перевірте, будь ласка, поля, позначені нижче",
+} as const;
+
+export const mobileBar = { book: "Записатися", telegram: "Написати в Telegram" } as const;

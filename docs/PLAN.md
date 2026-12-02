@@ -34,7 +34,7 @@ Hosting: Vercel free tier, source on GitHub. Everything free (fonts, images, too
 - [x] **4. Gallery, before/after, how it works, reviews, FAQ.**
   Done when: masonry of 9–12 photos with category filter; lightbox with Esc/arrows and ARIA; draggable before/after slider that works with touch; 3 numbered steps with connecting line plus "Або напишіть адміністратору в Telegram" button using `NEXT_PUBLIC_TELEGRAM_BOT_URL`; 5–6 fictional reviews, swipeable on mobile; FAQ accordion with 7 questions, one open at a time, smooth height animation, ARIA; lightbox, slider and Lenis are lazy-loaded.
 
-- [ ] **5. Booking form, route handler, demo mode, mobile bar.**
+- [x] **5. Booking form, route handler, demo mode, mobile bar.**
   Done when: sand section with address, hours, phone, map placeholder and the form (Ім'я*, Телефон* with +380 mask, Послуга*, Майстер default "Будь-який", дата, час: ранок/день/вечір, коментар, consent*); states idle / validating (inline Ukrainian errors, ARIA) / submitting (spinner) / success (animated check, message from spec) / error (message plus Telegram fallback link); honeypot and per-IP rate limit; route handler validates and POSTs `{ name, phone, service, master, date, timeWindow, comment, source: "website", createdAt }` to `N8N_WEBHOOK_URL` with `N8N_WEBHOOK_SECRET` header; with `DEMO_MODE=true` or unreachable webhook it logs server-side and still shows success; sticky mobile bottom bar with "Записатися" and Telegram icon; `.env.example` lists all variables; one test for the route handler validation.
 
 - [ ] **6. Polish and deploy.**

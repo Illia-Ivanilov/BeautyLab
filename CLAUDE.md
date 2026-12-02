@@ -31,7 +31,7 @@ pnpm lint
 pnpm typecheck
 ```
 
-**Check command** (run before every commit; the only place to change it): `pnpm lint && pnpm typecheck` (no `test` script yet; add it with the first logic to test, item 5)
+**Check command** (run before every commit; the only place to change it): `pnpm lint && pnpm typecheck && pnpm test` (`test` = `node --test`, runs `*.test.ts`)
 
 (Update this section as the scripts are actually created. The Stop hook runs the `typecheck` and `test:fast`/`test` scripts from package.json when they exist, with the package manager of the lockfile.)
 

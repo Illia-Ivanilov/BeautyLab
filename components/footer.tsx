@@ -2,7 +2,7 @@ import { footer } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-espresso px-5 py-16 text-ivory md:px-10">
+    <footer className="bg-espresso px-5 pt-16 pb-28 text-ivory md:px-10 md:pb-16">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:justify-between">
         <p className="font-serif text-5xl md:text-7xl">Beauty Lab</p>
         <address className="flex flex-col gap-2 text-sm not-italic text-ivory/80">

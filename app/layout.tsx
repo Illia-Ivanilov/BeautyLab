@@ -5,6 +5,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import MobileBar from "@/components/mobile-bar";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin", "cyrillic"],
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <MobileBar />
       </body>
     </html>
   );

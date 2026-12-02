@@ -1,6 +1,7 @@
 import Hero from "@/components/hero";
 import Marquee from "@/components/marquee";
 import About from "@/components/about";
+import Booking from "@/components/booking";
 import Faq from "@/components/faq";
 import Gallery from "@/components/gallery";
 import HowItWorks from "@/components/how-it-works";
@@ -24,6 +25,7 @@ export default function Home() {
       <HowItWorks />
       <Reviews />
       <Faq />
+      <Booking />
     </main>
   );
 }
