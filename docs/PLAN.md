@@ -28,7 +28,7 @@ Hosting: Vercel free tier, source on GitHub. Everything free (fonts, images, too
 - [x] **2. Hero, stats strip, marquee.**
   Done when: full-viewport hero with label "Салон краси · Харків", H1 "Краса, що *дихає* спокоєм", subtext, buttons "Записатися онлайн" / "Переглянути послуги", collage of 2–3 arch-masked photos with parallax (max 40px); H1 reveals line by line, arches fade and scale in; magnetic CTA (desktop only); services marquee pauses on hover; stats strip (7 років, 4 200+, 4 майстри, 4.9) with counters that animate once; hero image preloaded; looks premium at 390 and 1440.
 
-- [ ] **3. Services, signature section, masters (+ About).**
+- [x] **3. Services, signature section, masters (+ About).**
   Done when: About has arch photo, philosophy paragraph and three principles (01–03); Services has tabs (Нігті / Волосся / Брови та вії) with rows (name, description, duration, "від X грн") from typed `data/services.ts`, desktop hover shows a cursor-following image preview, mobile tap-to-expand, each row's "Записатися" preselects the service in the form; dark espresso section with 3 featured treatments; 4 master cards (arch photo, specialisation, years, quote, hover zoom 1.04, "Записатися до майстра" preselects the master). Data matches spec section 7.
 
 - [ ] **4. Gallery, before/after, how it works, reviews, FAQ.**
