@@ -25,7 +25,7 @@ Hosting: Vercel free tier, source on GitHub. Everything free (fonts, images, too
 - [x] **1. Foundation.** Project setup, design tokens (CSS variables), fonts, layout, header, footer, Lenis.
   Done when: `pnpm dev` runs; header is transparent at top, ivory with blur and a bottom line after 80px, hides on scroll down and shows on scroll up; mobile burger opens a full-screen menu with large serif links; footer has wordmark, address, hours, socials, bot link, "© 2026 Beauty Lab · Демо-проєкт", credits link; Cyrillic renders in every font weight used; `pnpm lint`, `typecheck` pass.
 
-- [ ] **2. Hero, stats strip, marquee.**
+- [x] **2. Hero, stats strip, marquee.**
   Done when: full-viewport hero with label "Салон краси · Харків", H1 "Краса, що *дихає* спокоєм", subtext, buttons "Записатися онлайн" / "Переглянути послуги", collage of 2–3 arch-masked photos with parallax (max 40px); H1 reveals line by line, arches fade and scale in; magnetic CTA (desktop only); services marquee pauses on hover; stats strip (7 років, 4 200+, 4 майстри, 4.9) with counters that animate once; hero image preloaded; looks premium at 390 and 1440.
 
 - [ ] **3. Services, signature section, masters (+ About).**

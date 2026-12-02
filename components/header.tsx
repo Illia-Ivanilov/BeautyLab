@@ -72,10 +72,10 @@ export default function Header() {
         <nav
           id="mobile-menu"
           aria-label="Мобільна навігація"
-          className="fixed inset-x-0 top-16 bottom-0 flex flex-col justify-center gap-6 bg-ivory px-5"
+          className="fixed inset-x-0 top-16 flex h-[calc(100dvh-4rem)] flex-col gap-5 overflow-y-auto bg-ivory px-5 pt-10 pb-10"
         >
           {[...nav, { label: "Записатися", href: bookingHref }].map((l) => (
-            <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="font-serif text-5xl">
+            <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="font-serif text-4xl sm:text-5xl">
               {l.label}
             </a>
           ))}
