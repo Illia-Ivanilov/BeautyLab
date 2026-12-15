@@ -18,3 +18,5 @@ One line each: date – decision – reason.
 2026-12-02 – Rate limits (per IP and global daily cap) are in-memory – fine for a demo, resets on cold start.
 2026-12-02 – Quiz style and moodboard photos reuse existing photos or placeholders for now – user said content matters less than showing what is possible.
 2026-12-02 – Deploy and Lighthouse wait until the quiz and assistant exist – both change the page weight and the a11y surface.
+2026-12-15 – Keep `noindex`; Lighthouse SEO 66 is accepted instead of 95+ – fictional demo salon must not show up in search; noindex is the only failing SEO audit.
+2026-12-15 – Deployed to Vercel at https://beautylabo.vercel.app, connected to the BeautyLab GitHub repo – auto-deploy on push to main; site URL falls back to VERCEL_PROJECT_PRODUCTION_URL.

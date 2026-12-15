@@ -49,7 +49,7 @@ Hosting: Vercel free tier, source on GitHub. Everything free (fonts, images, too
 
 - [ ] **8. Polish and deploy.**
   Done when: title "Beauty Lab – салон краси в Харкові", meta description, Open Graph image 1200x630 (via `next/og`), favicon, apple touch icon, JSON-LD `BeautySalon`, `sitemap.xml`, `robots.txt`, `noindex`; responsive pass at 360/390/768/1024/1440/1920 with no layout breaks; keyboard and accessibility pass; reduced-motion pass; `CREDITS.md` complete and all images have Ukrainian `alt`; README (run, env variables, how to change data); Lighthouse mobile Performance 90+, Accessibility 95+, SEO 95+, Best Practices 95+ (LCP < 2.5s, CLS < 0.05); deployed to a public Vercel URL.
-  Code part done before the quiz and assistant existed (SEO/meta, icons, JSON-LD, sitemap/robots, reduced-motion, lazy Lenis, a11y/responsive/image pass, README). A11y, reduced-motion (code review) and responsive (360–1920) pass for the quiz and chat done 2026-12-15; `GEMINI_*` in the README. Remaining for the user: Lighthouse run, real-device checks, GitHub repo + Vercel deploy, fill authors/licences in `CREDITS.md`.
+  Code part done before the quiz and assistant existed (SEO/meta, icons, JSON-LD, sitemap/robots, reduced-motion, lazy Lenis, a11y/responsive/image pass, README). A11y, reduced-motion (code review) and responsive (360–1920) pass for the quiz and chat done 2026-12-15; `GEMINI_*` in the README. Deployed 2026-12-15 to https://beautylabo.vercel.app; Lighthouse mobile 100/100/100, SEO 66 only because of `noindex` (accepted, see decisions.md). Remaining for the user: real-device checks, fill authors/licences in `CREDITS.md`.
 
 ## Images
 
