@@ -18,7 +18,8 @@ body {
 }
 
 /* `.on-dark` marks espresso backgrounds, where the espresso ring would vanish. */
-:focus-visible {
+/* tabindex="-1" targets (headings, main) get focus only programmatically: no ring, it would override their `outline-none`. */
+:focus-visible:not([tabindex="-1"]) {
   outline: 2px solid var(--color-espresso);
   outline-offset: 3px;
 }
