@@ -134,8 +134,10 @@ export const chat = {
   rateLimited: "Повідомлень сьогодні було багато, тож я трохи перепочину. Кнопки вище працюють, а ще можна залишити заявку у формі або написати адміністратору в Telegram.",
 } as const;
 
-// Falls back to localhost; set NEXT_PUBLIC_SITE_URL to the deployed origin (no trailing slash).
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+// NEXT_PUBLIC_SITE_URL wins; on Vercel falls back to the project's production domain (set by Vercel), else localhost.
+// Server-only fallback: siteUrl is used in metadata, robots and sitemap, never in client code.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || vercelUrl || "http://localhost:3000").replace(/\/$/, "");
 
 export const seo = {
   title: "Beauty Lab – салон краси в Харкові",

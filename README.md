@@ -22,7 +22,7 @@ Copy `.env.example` to `.env.local`. Never commit real values.
 | `GEMINI_API_KEY` | server | Gemini key for the chat assistant; never `NEXT_PUBLIC_`, never in client code |
 | `GEMINI_MODEL` | server | Gemini model id, for example `gemini-3.5-flash-lite`; no default, chat shows its error message when unset |
 | `DEMO_MODE` | server | `true` logs requests instead of calling the webhook; the form still shows success |
-| `NEXT_PUBLIC_SITE_URL` | public | Public origin for canonical URL, Open Graph and sitemap; defaults to `http://localhost:3000` |
+| `NEXT_PUBLIC_SITE_URL` | public | Public origin for canonical URL, Open Graph and sitemap; on Vercel defaults to the production domain, locally to `http://localhost:3000` |
 
 ## Changing content
 
